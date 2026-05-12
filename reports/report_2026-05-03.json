@@ -1,0 +1,566 @@
+{
+  "date": "2026-05-03",
+  "total_faces": 105,
+  "with_mask": 18,
+  "without_mask": 58,
+  "incorrect_mask": 29,
+  "hourly": {
+    "00": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "01": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "02": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "03": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "04": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "05": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "06": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "07": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "08": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "09": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "10": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "11": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "12": {
+      "with_mask": 18,
+      "without_mask": 58,
+      "incorrect_mask": 29
+    },
+    "13": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "14": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "15": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "16": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "17": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "18": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "19": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "20": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "21": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "22": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    },
+    "23": {
+      "with_mask": 0,
+      "without_mask": 0,
+      "incorrect_mask": 0
+    }
+  },
+  "violations_log": [
+    {
+      "time": "12:00:35",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:00:36",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:00:37",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:00:38",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:00:39",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:00:40",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:00:40",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:00:43",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:00:43",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:00:43",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:00:46",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:00:47",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:00:47",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:00:50",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:00:51",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:00:52",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:01:39",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:01:41",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:01:45",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:21:57",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:21:59",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:22:01",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:22:03",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:22:04",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:22:05",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:22:05",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:22:06",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:22:08",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:22:09",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:23:08",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:23:18",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:23:19",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:23:20",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:23:21",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:23:22",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:23:28",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:23:30",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:23:30",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:23:31",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:23:35",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:23:37",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:23:37",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:23:39",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:23:40",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:23:41",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:27:41",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:27:44",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:27:45",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:27:47",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:27:52",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:28:04",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:28:06",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:28:09",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:28:12",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:28:14",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:29:47",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:29:48",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:29:49",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:29:51",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:29:52",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:29:56",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:29:57",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:29:58",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:30:00",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:30:01",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:30:02",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:30:03",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:30:05",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:30:06",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:47:07",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:47:11",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:47:11",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:47:14",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:47:20",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:47:24",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:47:28",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:47:32",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:47:32",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:47:36",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:47:36",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:47:36",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:47:36",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:47:36",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:47:39",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:47:43",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:47:43",
+      "type": "without_mask",
+      "camera": "cam_0"
+    },
+    {
+      "time": "12:47:43",
+      "type": "incorrect_mask",
+      "camera": "cam_0"
+    }
+  ]
+}

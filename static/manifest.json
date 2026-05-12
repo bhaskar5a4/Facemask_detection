@@ -1,0 +1,10 @@
+{
+  "name": "MaskGuard AI",
+  "short_name": "MaskGuard",
+  "description": "Real-Time Face Mask Detection System",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0e27",
+  "theme_color": "#7c3aed",
+  "icons": []
+}

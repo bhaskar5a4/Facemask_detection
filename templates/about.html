@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="section-header">
+        <h2 class="section-title">About <span class="gradient-text">MaskGuard AI</span></h2>
+        <p class="section-subtitle">Intelligent face mask detection for public health and safety</p>
+    </div>
+
+    <!-- Abstract -->
+    <div class="about-card glass-card">
+        <h3>📄 Abstract</h3>
+        <p>
+            The <strong>Real-Time Face Mask Detection System</strong> is an application of computer vision and deep
+            learning developed to help prevent the spread of infectious diseases. By using Convolutional Neural
+            Networks (CNN) and image processing techniques, the system can analyze live video streams and classify
+            faces into three categories: <strong>Mask</strong> (properly worn), <strong>No Mask</strong>, and
+            <strong>Incorrect Mask</strong> (worn improperly — below nose, chin only, etc.).
+        </p>
+        <p>
+            The model is trained on datasets containing images of masked, unmasked, and incorrectly masked faces.
+            This project demonstrates how AI can be applied to improve public health monitoring and safety in
+            crowded environments.
+        </p>
+    </div>
+
+    <!-- Methodology -->
+    <div class="about-card glass-card">
+        <h3>🔬 Methodology</h3>
+        <div class="methodology-steps">
+            <div class="method-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>Data Collection</h4>
+                    <p>Gather face images with mask, without mask, and incorrectly worn mask.</p>
+                </div>
+            </div>
+            <div class="method-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>Data Preprocessing</h4>
+                    <p>Resize images to 128×128 pixels and normalize pixel values to [0, 1].</p>
+                </div>
+            </div>
+            <div class="method-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>Face Detection</h4>
+                    <p>Detect faces in video frames using OpenCV Haar Cascade classifier.</p>
+                </div>
+            </div>
+            <div class="method-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h4>Model Building</h4>
+                    <p>Design a 3-class CNN with Conv2D, BatchNorm, MaxPool, Dense, and Softmax output.</p>
+                </div>
+            </div>
+            <div class="method-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h4>Training</h4>
+                    <p>Train the model with EarlyStopping and ReduceLROnPlateau callbacks for optimal performance.</p>
+                </div>
+            </div>
+            <div class="method-step">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <h4>Evaluation</h4>
+                    <p>Test model performance with validation dataset, confusion matrix, and classification report.</p>
+                </div>
+            </div>
+            <div class="method-step">
+                <div class="step-number">7</div>
+                <div class="step-content">
+                    <h4>Real-Time Detection</h4>
+                    <p>Use webcam to detect faces and classify mask usage in real-time via the web dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technology Stack -->
+    <div class="about-card glass-card">
+        <h3>🛠️ Tools & Technologies</h3>
+        <div class="tech-grid">
+            <div class="tech-item">
+                <div class="tech-icon">🐍</div>
+                <div class="tech-name">Python</div>
+                <div class="tech-desc">Programming Language</div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-icon">🧠</div>
+                <div class="tech-name">TensorFlow / Keras</div>
+                <div class="tech-desc">Deep Learning Framework</div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-icon">👁️</div>
+                <div class="tech-name">OpenCV</div>
+                <div class="tech-desc">Computer Vision</div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-icon">🌐</div>
+                <div class="tech-name">Flask</div>
+                <div class="tech-desc">Web Framework</div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-icon">📊</div>
+                <div class="tech-name">Chart.js</div>
+                <div class="tech-desc">Data Visualization</div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-icon">🔢</div>
+                <div class="tech-name">NumPy</div>
+                <div class="tech-desc">Numerical Computing</div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-icon">📈</div>
+                <div class="tech-name">Matplotlib</div>
+                <div class="tech-desc">Plotting Library</div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-icon">📷</div>
+                <div class="tech-name">Haar Cascade</div>
+                <div class="tech-desc">Face Detection</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Applications -->
+    <div class="about-card glass-card">
+        <h3>🏢 Applications</h3>
+        <div class="apps-grid">
+            <div class="app-item">
+                <span class="app-icon">✈️</span>
+                <span>Airports & Railway Stations</span>
+            </div>
+            <div class="app-item">
+                <span class="app-icon">🏥</span>
+                <span>Hospitals & Clinics</span>
+            </div>
+            <div class="app-item">
+                <span class="app-icon">🏫</span>
+                <span>Schools & Universities</span>
+            </div>
+            <div class="app-item">
+                <span class="app-icon">🏢</span>
+                <span>Office Entry Control</span>
+            </div>
+            <div class="app-item">
+                <span class="app-icon">🛒</span>
+                <span>Shopping Malls</span>
+            </div>
+            <div class="app-item">
+                <span class="app-icon">🏭</span>
+                <span>Manufacturing Plants</span>
+            </div>
+            <div class="app-item">
+                <span class="app-icon">📹</span>
+                <span>Smart Surveillance Systems</span>
+            </div>
+            <div class="app-item">
+                <span class="app-icon">👥</span>
+                <span>Crowd Monitoring</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advantages -->
+    <div class="about-card glass-card">
+        <h3>✨ Advantages</h3>
+        <div class="advantages-list">
+            <div class="advantage-item">
+                <span class="adv-check">✅</span>
+                <span>Real-time mask detection with high accuracy</span>
+            </div>
+            <div class="advantage-item">
+                <span class="adv-check">✅</span>
+                <span>Detects <strong>incorrectly worn masks</strong> — a unique feature</span>
+            </div>
+            <div class="advantage-item">
+                <span class="adv-check">✅</span>
+                <span>Multi-camera support for comprehensive monitoring</span>
+            </div>
+            <div class="advantage-item">
+                <span class="adv-check">✅</span>
+                <span>Daily violation reports with CSV export</span>
+            </div>
+            <div class="advantage-item">
+                <span class="adv-check">✅</span>
+                <span>Mobile-responsive dashboard (PWA)</span>
+            </div>
+            <div class="advantage-item">
+                <span class="adv-check">✅</span>
+                <span>Reduces need for manual monitoring</span>
+            </div>
+            <div class="advantage-item">
+                <span class="adv-check">✅</span>
+                <span>Can be integrated with existing surveillance systems</span>
+            </div>
+        </div>
+    </div>
+
+
+</section>
+{% endblock %}

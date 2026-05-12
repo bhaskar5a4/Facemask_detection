@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Live Detection{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="section-header">
+        <h2 class="section-title">Live <span class="gradient-text">Detection</span></h2>
+        <p class="section-subtitle">Real-time face mask monitoring from your cameras</p>
+    </div>
+
+    <!-- Camera Controls Bar -->
+    <div class="controls-bar glass-card">
+        <div class="controls-left">
+            <button class="btn btn-primary" id="btn-start-all" onclick="startAllCameras()">
+                ▶️ Start All Cameras
+            </button>
+            <button class="btn btn-danger" id="btn-stop-all" onclick="stopAllCameras()">
+                ⏹️ Stop All
+            </button>
+        </div>
+        <div class="controls-right">
+            <button class="btn btn-outline" id="btn-add-camera" onclick="openAddCameraModal()">
+                ➕ Add Camera
+            </button>
+            <div class="grid-toggle">
+                <button class="grid-btn active" data-grid="1" onclick="setGrid(1)">1×1</button>
+                <button class="grid-btn" data-grid="2" onclick="setGrid(2)">2×2</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Banner -->
+    <div class="alert-banner" id="alert-banner" style="display: none;">
+        <span class="alert-icon">🚨</span>
+        <span class="alert-text" id="alert-text">Violation Detected!</span>
+    </div>
+
+    <!-- Camera Grid -->
+    <div class="camera-grid grid-1" id="camera-grid">
+        {% for cam in cameras %}
+        <div class="camera-tile glass-card" id="tile-{{ cam.id }}">
+            <div class="camera-header">
+                <div class="camera-info">
+                    <span class="camera-status {{ 'status-active' if cam.running else 'status-inactive' }}" id="status-{{ cam.id }}"></span>
+                    <span class="camera-name">{{ cam.name }}</span>
+                </div>
+                <div class="camera-actions">
+                    <button class="cam-btn" onclick="toggleCamera('{{ cam.id }}')" id="toggle-{{ cam.id }}" title="Start/Stop">
+                        {{ '⏹️' if cam.running else '▶️' }}
+                    </button>
+                    <button class="cam-btn" onclick="fullscreenCamera('{{ cam.id }}')" title="Fullscreen">🔲</button>
+                    {% if cam.id != 'cam_0' %}
+                    <button class="cam-btn cam-btn--danger" onclick="removeCamera('{{ cam.id }}')" title="Remove">🗑️</button>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="camera-feed" id="feed-{{ cam.id }}">
+                {% if cam.running %}
+                <img src="/video_feed/{{ cam.id }}" alt="Camera Feed" class="feed-img" id="img-{{ cam.id }}">
+                {% else %}
+                <div class="feed-placeholder">
+                    <span class="placeholder-icon">📷</span>
+                    <p>Camera is offline</p>
+                    <button class="btn btn-sm btn-primary" onclick="toggleCamera('{{ cam.id }}')">Start Camera</button>
+                </div>
+                {% endif %}
+            </div>
+            <div class="camera-stats">
+                <span class="cam-stat cam-stat--green" id="cam-mask-{{ cam.id }}">✅ Mask: 0</span>
+                <span class="cam-stat cam-stat--red" id="cam-nomask-{{ cam.id }}">❌ No Mask: 0</span>
+                <span class="cam-stat cam-stat--yellow" id="cam-incorrect-{{ cam.id }}">⚠️ Incorrect: 0</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Detection Legend -->
+    <div class="legend glass-card">
+        <h3>Detection Legend</h3>
+        <div class="legend-items">
+            <div class="legend-item">
+                <span class="legend-color legend-color--green"></span>
+                <span>Mask Properly Worn</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color legend-color--red"></span>
+                <span>No Mask Detected</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color legend-color--yellow"></span>
+                <span>Incorrect Mask Wearing</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Add Camera Modal -->
+<div class="modal-overlay" id="add-camera-modal" style="display: none;">
+    <div class="modal glass-card">
+        <div class="modal-header">
+            <h3>Add New Camera</h3>
+            <button class="modal-close" onclick="closeAddCameraModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="cam-name">Camera Name</label>
+                <input type="text" id="cam-name" placeholder="e.g., Entrance Camera" class="form-input">
+            </div>
+            <div class="form-group">
+                <label for="cam-source">Camera Source</label>
+                <input type="text" id="cam-source" placeholder="e.g., 1, 2, or rtsp://..." class="form-input">
+                <small class="form-hint">Enter a number (0, 1, 2) for USB cameras or an RTSP/HTTP URL for IP cameras</small>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" onclick="closeAddCameraModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="addCamera()">Add Camera</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/multicam.js') }}"></script>
+{% endblock %}

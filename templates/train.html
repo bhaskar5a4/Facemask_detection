@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block title %}Training Results{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="section-header">
+        <h2 class="section-title">Model <span class="gradient-text">Training</span></h2>
+        <p class="section-subtitle">CNN architecture, training metrics, and performance analysis</p>
+    </div>
+
+    {% if history %}
+    <!-- Model Metrics Summary -->
+    <div class="metrics-grid">
+        <div class="metric-card glass-card">
+            <div class="metric-icon">🎯</div>
+            <div class="metric-value">{{ "%.1f"|format(history.val_accuracy[-1] * 100) }}%</div>
+            <div class="metric-label">Validation Accuracy</div>
+        </div>
+        <div class="metric-card glass-card">
+            <div class="metric-icon">📉</div>
+            <div class="metric-value">{{ "%.4f"|format(history.val_loss[-1]) }}</div>
+            <div class="metric-label">Validation Loss</div>
+        </div>
+        <div class="metric-card glass-card">
+            <div class="metric-icon">🔄</div>
+            <div class="metric-value">{{ history.epochs }}</div>
+            <div class="metric-label">Epochs Trained</div>
+        </div>
+        <div class="metric-card glass-card">
+            <div class="metric-icon">📊</div>
+            <div class="metric-value">{{ history.class_names | length }}</div>
+            <div class="metric-label">Classes</div>
+        </div>
+    </div>
+
+    <!-- Training Curves -->
+    <div class="charts-row">
+        <div class="chart-container glass-card">
+            <h3 class="chart-title">Accuracy & Loss Curves</h3>
+            <img src="{{ url_for('static', filename='images/training_curves.png') }}"
+                 alt="Training Curves" class="training-plot" loading="lazy">
+        </div>
+        <div class="chart-container glass-card">
+            <h3 class="chart-title">Confusion Matrix</h3>
+            <img src="{{ url_for('static', filename='images/confusion_matrix.png') }}"
+                 alt="Confusion Matrix" class="training-plot" loading="lazy">
+        </div>
+    </div>
+
+    <!-- Dataset Distribution -->
+    <div class="chart-container glass-card">
+        <h3 class="chart-title">Dataset Distribution</h3>
+        <canvas id="datasetChart"></canvas>
+    </div>
+
+    <!-- Classification Report -->
+    {% if history.classification_report %}
+    <div class="table-container glass-card">
+        <h3 class="chart-title">Classification Report</h3>
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1-Score</th>
+                        <th>Support</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cls_name in history.class_names %}
+                    {% set display = cls_name.replace('_', ' ').title() %}
+                    {% set r = history.classification_report.get(display, {}) %}
+                    <tr>
+                        <td class="td-bold">{{ display }}</td>
+                        <td>{{ "%.3f"|format(r.get('precision', 0)) }}</td>
+                        <td>{{ "%.3f"|format(r.get('recall', 0)) }}</td>
+                        <td>{{ "%.3f"|format(r.get('f1-score', 0)) }}</td>
+                        <td>{{ r.get('support', 0)|int }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+    {% else %}
+    <!-- No Training Data -->
+    <div class="empty-state glass-card">
+        <div class="empty-icon">🧠</div>
+        <h3>Model Not Trained Yet</h3>
+        <p>Run the training script to see results here:</p>
+        <div class="code-block">
+            <code>python generate_dataset.py</code><br>
+            <code>python train_model.py</code>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- CNN Architecture -->
+    <div class="architecture glass-card">
+        <h3 class="chart-title">CNN Architecture</h3>
+        <div class="arch-layers">
+            <div class="arch-layer arch-layer--input">
+                <div class="arch-label">Input</div>
+                <div class="arch-detail">128 × 128 × 3</div>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-layer arch-layer--conv">
+                <div class="arch-label">Conv2D + BN</div>
+                <div class="arch-detail">32 filters, 3×3</div>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-layer arch-layer--conv">
+                <div class="arch-label">Conv2D + BN</div>
+                <div class="arch-detail">64 filters, 3×3</div>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-layer arch-layer--conv">
+                <div class="arch-label">Conv2D + BN</div>
+                <div class="arch-detail">128 filters, 3×3</div>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-layer arch-layer--conv">
+                <div class="arch-label">Conv2D + BN</div>
+                <div class="arch-detail">256 filters, 3×3</div>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-layer arch-layer--dense">
+                <div class="arch-label">Dense</div>
+                <div class="arch-detail">256 → 128</div>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-layer arch-layer--output">
+                <div class="arch-label">Softmax</div>
+                <div class="arch-detail">3 classes</div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+{% if history %}
+    // Dataset Distribution Chart
+    const ctx = document.getElementById('datasetChart').getContext('2d');
+    const classNames = {{ history.class_names | tojson }};
+    const classCounts = {{ history.class_counts | tojson }};
+
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: classNames.map(n => n.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())),
+            datasets: [{
+                data: classNames.map(n => classCounts[n] || 0),
+                backgroundColor: ['#f59e0b', '#10b981', '#ef4444'],
+                borderColor: '#0a0e27',
+                borderWidth: 3,
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { color: '#e2e8f0', font: { family: 'Inter' } }
+                }
+            }
+        }
+    });
+{% endif %}
+</script>
+{% endblock %}

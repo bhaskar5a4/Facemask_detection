@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Violation Reports{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="section-header">
+        <h2 class="section-title">Violation <span class="gradient-text">Reports</span></h2>
+        <p class="section-subtitle">Daily analytics, hourly breakdown, and exportable data</p>
+    </div>
+
+    <!-- Date Picker & Export -->
+    <div class="report-controls glass-card">
+        <div class="date-picker-group">
+            <label for="report-date">Select Date:</label>
+            <input type="date" id="report-date" class="form-input" value="{{ selected_date }}"
+                   onchange="loadReport(this.value)">
+        </div>
+        <div class="export-group">
+            <a href="/api/export/{{ selected_date }}" class="btn btn-primary" id="export-csv-btn">
+                📥 Export CSV
+            </a>
+        </div>
+    </div>
+
+    <!-- Daily Summary Cards -->
+    <div class="report-summary-grid">
+        <div class="report-card glass-card report-card--total">
+            <div class="report-card-icon">👤</div>
+            <div class="report-card-value">{{ report.total_faces }}</div>
+            <div class="report-card-label">Total Faces</div>
+        </div>
+        <div class="report-card glass-card report-card--mask">
+            <div class="report-card-icon">✅</div>
+            <div class="report-card-value">{{ report.with_mask }}</div>
+            <div class="report-card-label">With Mask</div>
+        </div>
+        <div class="report-card glass-card report-card--nomask">
+            <div class="report-card-icon">❌</div>
+            <div class="report-card-value">{{ report.without_mask }}</div>
+            <div class="report-card-label">No Mask</div>
+        </div>
+        <div class="report-card glass-card report-card--incorrect">
+            <div class="report-card-icon">⚠️</div>
+            <div class="report-card-value">{{ report.incorrect_mask }}</div>
+            <div class="report-card-label">Incorrect Mask</div>
+        </div>
+        <div class="report-card glass-card report-card--compliance">
+            <div class="report-card-icon">📈</div>
+            <div class="report-card-value">{{ report.compliance_rate }}%</div>
+            <div class="report-card-label">Compliance Rate</div>
+        </div>
+        <div class="report-card glass-card report-card--peak">
+            <div class="report-card-icon">⏰</div>
+            <div class="report-card-value">{{ report.peak_violation_hour }}</div>
+            <div class="report-card-label">Peak Violation Hour</div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="charts-row">
+        <!-- Hourly Breakdown -->
+        <div class="chart-container glass-card" style="flex: 2;">
+            <h3 class="chart-title">Hourly Breakdown</h3>
+            <canvas id="hourlyChart"></canvas>
+        </div>
+
+        <!-- Weekly Trend -->
+        <div class="chart-container glass-card" style="flex: 1;">
+            <h3 class="chart-title">7-Day Compliance</h3>
+            <canvas id="weeklyComplianceChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Hourly Data Table -->
+    <div class="table-container glass-card">
+        <h3 class="chart-title">Hourly Details</h3>
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Hour</th>
+                        <th>With Mask</th>
+                        <th>Without Mask</th>
+                        <th>Incorrect Mask</th>
+                        <th>Total Violations</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for h in range(24) %}
+                    {% set hh = '%02d' % h %}
+                    {% set hdata = report.hourly.get(hh, {}) %}
+                    {% set wm = hdata.get('with_mask', 0) %}
+                    {% set nm = hdata.get('without_mask', 0) %}
+                    {% set im = hdata.get('incorrect_mask', 0) %}
+                    {% if wm > 0 or nm > 0 or im > 0 %}
+                    <tr>
+                        <td>{{ hh }}:00</td>
+                        <td class="td-green">{{ wm }}</td>
+                        <td class="td-red">{{ nm }}</td>
+                        <td class="td-yellow">{{ im }}</td>
+                        <td class="td-bold">{{ nm + im }}</td>
+                    </tr>
+                    {% endif %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Recent Violations Log -->
+    <div class="violations-log glass-card">
+        <h3 class="chart-title">Recent Violations</h3>
+        <div class="log-entries" id="violations-log">
+            {% for v in report.violations_log[-20:]|reverse %}
+            <div class="log-entry log-entry--{{ v.type }}">
+                <span class="log-time">{{ v.time }}</span>
+                <span class="log-type">{{ v.type.replace('_', ' ').title() }}</span>
+                <span class="log-camera">{{ v.camera }}</span>
+            </div>
+            {% else %}
+            <div class="log-empty">No violations recorded for this date.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+<script>
+    const reportData = {{ report | tojson }};
+    const weeklyData = {{ weekly | tojson }};
+    initHourlyChart(reportData.hourly);
+    initWeeklyComplianceChart(weeklyData);
+</script>
+{% endblock %}

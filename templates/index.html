@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+        <div class="hero-badge">🛡️ AI-Powered Safety Monitoring</div>
+        <h1 class="hero-title">
+            Real-Time <span class="gradient-text">Face Mask</span> Detection
+        </h1>
+        <p class="hero-subtitle">
+            Intelligent surveillance system powered by Deep Learning &amp; Computer Vision.
+            Detects proper mask usage, incorrect wearing, and violations in real-time.
+        </p>
+        <div class="hero-actions">
+            <a href="/detect" class="btn btn-primary btn-glow" id="start-detection-btn">
+                📹 Start Live Detection
+            </a>
+            <a href="/reports" class="btn btn-outline">
+                📊 View Reports
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Live Stats Cards -->
+<section class="section" id="stats-section">
+    <div class="section-header">
+        <h2 class="section-title">Today's <span class="gradient-text">Statistics</span></h2>
+        <p class="section-subtitle">Real-time monitoring dashboard — updated live</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card stat-card--faces">
+            <div class="stat-icon">👤</div>
+            <div class="stat-value" id="stat-total-faces">{{ stats.total_faces }}</div>
+            <div class="stat-label">Total Faces Scanned</div>
+            <div class="stat-bar"><div class="stat-bar-fill" style="width: 100%"></div></div>
+        </div>
+
+        <div class="stat-card stat-card--mask">
+            <div class="stat-icon">✅</div>
+            <div class="stat-value" id="stat-with-mask">{{ stats.with_mask }}</div>
+            <div class="stat-label">Wearing Mask</div>
+            <div class="stat-bar"><div class="stat-bar-fill stat-bar--green" style="width: {% if stats.total_faces > 0 %}{{ (stats.with_mask / stats.total_faces * 100)|int }}{% else %}0{% endif %}%"></div></div>
+        </div>
+
+        <div class="stat-card stat-card--nomask">
+            <div class="stat-icon">❌</div>
+            <div class="stat-value" id="stat-without-mask">{{ stats.without_mask }}</div>
+            <div class="stat-label">No Mask</div>
+            <div class="stat-bar"><div class="stat-bar-fill stat-bar--red" style="width: {% if stats.total_faces > 0 %}{{ (stats.without_mask / stats.total_faces * 100)|int }}{% else %}0{% endif %}%"></div></div>
+        </div>
+
+        <div class="stat-card stat-card--incorrect">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-value" id="stat-incorrect-mask">{{ stats.incorrect_mask }}</div>
+            <div class="stat-label">Incorrect Mask</div>
+            <div class="stat-bar"><div class="stat-bar-fill stat-bar--yellow" style="width: {% if stats.total_faces > 0 %}{{ (stats.incorrect_mask / stats.total_faces * 100)|int }}{% else %}0{% endif %}%"></div></div>
+        </div>
+
+        <div class="stat-card stat-card--violations">
+            <div class="stat-icon">🚨</div>
+            <div class="stat-value" id="stat-violations">{{ stats.violations }}</div>
+            <div class="stat-label">Total Violations</div>
+            <div class="stat-bar"><div class="stat-bar-fill stat-bar--red" style="width: {% if stats.total_faces > 0 %}{{ (stats.violations / stats.total_faces * 100)|int }}{% else %}0{% endif %}%"></div></div>
+        </div>
+
+        <div class="stat-card stat-card--compliance">
+            <div class="stat-icon">📈</div>
+            <div class="stat-value"><span id="stat-compliance">{{ stats.compliance_rate }}</span>%</div>
+            <div class="stat-label">Compliance Rate</div>
+            <div class="stat-bar"><div class="stat-bar-fill stat-bar--green" style="width: {{ stats.compliance_rate }}%"></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Weekly Trend Chart -->
+<section class="section">
+    <div class="section-header">
+        <h2 class="section-title">7-Day <span class="gradient-text">Trend</span></h2>
+    </div>
+    <div class="chart-container glass-card">
+        <canvas id="weeklyChart"></canvas>
+    </div>
+</section>
+
+<!-- Feature Highlights -->
+<section class="section" id="features-section">
+    <div class="section-header">
+        <h2 class="section-title">Key <span class="gradient-text">Features</span></h2>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-card glass-card">
+            <div class="feature-icon">🎭</div>
+            <h3>3-Class Detection</h3>
+            <p>Detects proper mask, no mask, and <strong>incorrect mask wearing</strong> with color-coded alerts.</p>
+        </div>
+        <div class="feature-card glass-card">
+            <div class="feature-icon">📹</div>
+            <h3>Multi-Camera</h3>
+            <p>Monitor multiple cameras simultaneously — webcam, USB, and IP camera streams in a grid.</p>
+        </div>
+        <div class="feature-card glass-card">
+            <div class="feature-icon">📊</div>
+            <h3>Daily Reports</h3>
+            <p>Violation counter with hourly breakdown, weekly trends, and <strong>CSV export</strong>.</p>
+        </div>
+        <div class="feature-card glass-card">
+            <div class="feature-icon">📱</div>
+            <h3>Mobile Dashboard</h3>
+            <p>Responsive PWA design — install on your phone for on-the-go monitoring.</p>
+        </div>
+        <div class="feature-card glass-card">
+            <div class="feature-icon">🧠</div>
+            <h3>CNN Model</h3>
+            <p>Deep learning CNN with BatchNorm, trained for high-accuracy real-time classification.</p>
+        </div>
+        <div class="feature-card glass-card">
+            <div class="feature-icon">🔔</div>
+            <h3>Alert System</h3>
+            <p>Visual toast notifications when violations are detected during live monitoring.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script>
+    // Weekly trend chart data from server
+    const weeklyData = {{ weekly | tojson }};
+    initWeeklyChart(weeklyData);
+
+    // Start live stats polling
+    startStatsPolling();
+</script>
+{% endblock %}

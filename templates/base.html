@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Real-Time Face Mask Detection System using CNN and Computer Vision">
+    <meta name="theme-color" content="#0a0e27">
+    <title>{% block title %}Face Mask Detection{% endblock %} — MaskGuard AI</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="main-nav">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <span class="logo-icon">🎭</span>
+                <span class="logo-text">MaskGuard <span class="logo-accent">AI</span></span>
+            </a>
+
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="/" class="nav-link {% if page == 'dashboard' %}active{% endif %}">
+                    <span class="nav-icon">📊</span> Dashboard
+                </a></li>
+                <li><a href="/detect" class="nav-link {% if page == 'detect' %}active{% endif %}">
+                    <span class="nav-icon">📹</span> Live Detection
+                </a></li>
+                <li><a href="/reports" class="nav-link {% if page == 'reports' %}active{% endif %}">
+                    <span class="nav-icon">📋</span> Reports
+                </a></li>
+                <li><a href="/train" class="nav-link {% if page == 'train' %}active{% endif %}">
+                    <span class="nav-icon">🧠</span> Training
+                </a></li>
+                <li><a href="/about" class="nav-link {% if page == 'about' %}active{% endif %}">
+                    <span class="nav-icon">ℹ️</span> About
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 MaskGuard AI — Real-Time Face Mask Detection System</p>
+            <p class="footer-tech">Built with TensorFlow • OpenCV • Flask • Python</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
